@@ -1,5 +1,13 @@
+import MyNavbar from './components/MyNavbar'
+import MyFooter from './components/MyFooter'
+
 function App() {
-  return <h1>Netflix</h1>
+  return (
+    <div>
+      <MyNavbar />
+      <MyFooter />
+    </div>
+  )
 }
 
 export default App
