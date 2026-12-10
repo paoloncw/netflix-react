@@ -2,6 +2,7 @@ import { Component } from 'react'
 import Locandina from 'react-bootstrap/Image'
 import Spinner from 'react-bootstrap/Spinner'
 import Alert from 'react-bootstrap/Alert'
+import { Link } from 'react-router'
 
 class Gallery extends Component {
   state = {
@@ -40,12 +41,10 @@ class Gallery extends Component {
         )}
         <div className="d-flex gap-2 overflow-auto">
           {this.state.films.map((film) => (
-            <Locandina
-              key={film.imdbID}
-              src={film.Poster}
-              alt={film.Title}
-              height="250"
-            />
+            // Cliccando la locandina si va alla pagina di dettaglio
+            <Link key={film.imdbID} to={'/movie-details/' + film.imdbID}>
+              <Locandina src={film.Poster} alt={film.Title} height="250" />
+            </Link>
           ))}
         </div>
       </div>

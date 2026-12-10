@@ -1,18 +1,21 @@
 import Navbar from 'react-bootstrap/Navbar'
 import Nav from 'react-bootstrap/Nav'
 import Container from 'react-bootstrap/Container'
+import { Link, NavLink } from 'react-router'
 
 function MyNavbar() {
   return (
     <Navbar bg="dark" variant="dark" expand="lg">
       <Container fluid>
-        <Navbar.Brand href="#" className="text-danger fw-bold">
+        {/* Link cambia pagina senza ricaricare il browser */}
+        <Link to="/" className="navbar-brand text-danger fw-bold">
           NETFLIX
-        </Navbar.Brand>
+        </Link>
         <Nav className="me-auto">
-          <Nav.Link href="#">Home</Nav.Link>
-          <Nav.Link href="#">Serie TV</Nav.Link>
-          <Nav.Link href="#">Film</Nav.Link>
+          {/* NavLink aggiunge la classe "active" alla pagina corrente */}
+          <NavLink to="/" end className="nav-link">Home</NavLink>
+          <NavLink to="/tv-shows" className="nav-link">Serie TV</NavLink>
+          <NavLink to="/settings" className="nav-link">Impostazioni</NavLink>
         </Nav>
       </Container>
     </Navbar>
